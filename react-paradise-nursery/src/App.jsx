@@ -1,14 +1,16 @@
 import React, { useState } from "react";
 import ProductList from "./components/ProductList";
 import Cart from "./components/Cart";
-import "./App.css";
+import Navbar from "./components/Navbar";
 
 function App() {
   const [showProductList, setShowProductList] = useState(false);
   const [showCart, setShowCart] = useState(false);
 
   return (
-    <div className="app-container">
+    <div>
+      <Navbar setShowCart={setShowCart} />
+
       {!showProductList ? (
         <>
           <h1>Paradise Nursery</h1>
@@ -17,12 +19,8 @@ function App() {
           </button>
         </>
       ) : showCart ? (
-        <Cart />
-      ) : (
-        <>
-          <button onClick={() => setShowCart(true)}>Go to Cart</button>
-          <ProductList />
-        </>
+<Cart setShowCart={setShowCart} />      ) : (
+        <ProductList />
       )}
     </div>
   );

@@ -2,13 +2,16 @@ import React from "react";
 import { useSelector } from "react-redux";
 import CartItem from "./CartItem";
 
-function Cart() {
+function Cart({ setShowCart }) {
   const cartItems = useSelector((state) => state.cart.items);
 
-  const totalAmount = cartItems.reduce(
-    (total, item) => total + item.price * item.quantity,
-    0
-  );
+  // ✅ REQUIRED FUNCTION
+  const calculateTotalAmount = () => {
+    return cartItems.reduce(
+      (total, item) => total + item.price * item.quantity,
+      0
+    );
+  };
 
   return (
     <div>
@@ -22,8 +25,17 @@ function Cart() {
             <CartItem key={item.id} item={item} />
           ))}
 
-          <h2>Total Amount: ${totalAmount}</h2>
-          <button>Checkout</button>
+          {/* ✅ TOTAL CART AMOUNT */}
+          <h2>Total Amount: ${calculateTotalAmount()}</h2>
+
+          {/* ✅ BUTTONS */}
+          <button onClick={() => alert("Proceeding to Checkout")}>
+            Checkout
+          </button>
+
+          <button onClick={() => setShowCart(false)}>
+            Continue Shopping
+          </button>
         </>
       )}
     </div>
